@@ -1,0 +1,170 @@
+Game Design Document – Risk it for Redemption (Mouse + Auto Battle Update)
+1. Game Overview
+
+Title: Risk it for Redemption
+
+Genre: Top-Down Survival Dungeon Crawler with Auto-Battle
+
+Perspective: 2D Top-Down
+
+Platform: Web (Phaser JS)
+
+Theme Alignment: Risk vs Reward — every step costs life. Potions may strengthen you, but every detour risks wasting precious steps.
+
+2. Narrative Premise
+
+You are a condemned prisoner cast into a cursed dungeon. The curse feeds on your soul with every step. Your only chance at redemption lies in the relic hidden at the bottom, but monsters guard the way. Potions may extend your chances, yet every extra movement brings you closer to death.
+
+Win Condition: Reach the relic chamber before your life bar runs out.
+Lose Condition: Your life bar hits zero.
+
+3. Core Mechanics
+Movement
+
+The game is fully playable with mouse or keyboard.
+
+Mouse: Click on a tile -> the player automatically pathfinds to that tile.
+
+Keyboard (optional fallback): WASD / Arrow keys for manual movement.
+
+Each step (movement between tiles) costs life.
+
+Life Bar
+
+Decreases with each step.
+
+Reduced further when hit by enemies or traps.
+
+Restored by Red Potions, but never fully.
+
+If it hits zero -> you die.
+
+Attack (Blue Potions)
+
+Attack increases with Blue Potions.
+
+Higher Attack = deal more damage per turn during auto-battles.
+
+Defense (Green Potions)
+
+Defense increases with Green Potions.
+
+Higher Defense = reduce incoming damage during auto-battles.
+
+Combat (Auto Battle)
+
+When the player collides with an enemy, an auto-battle begins.
+
+Turn-based system:
+
+Player hits enemy -> damage = Player Attack - Enemy Defense.
+
+Enemy hits player -> damage = Enemy Attack - Player Defense (deducts from Life Bar).
+
+Battle continues until one side’s life is reduced to zero.
+
+No separate “Health bar” for the player -> all damage applies directly to the Life Bar.
+
+Exploration & Risk
+
+Linear Descent: Floors connected by stairs.
+
+Side Rooms: May contain potions, but require more steps (life cost).
+
+Risk–Reward Loop: Explore for potions to get stronger, or descend faster to conserve life.
+
+Enemies & Hazards
+
+Floor 1–3: Slimes (low attack/defense), simple traps.
+
+Floor 4–6: Goblins, poison pools.
+
+Floor 7–9: Golems, collapsing floors.
+
+Floor 10: The Lich (boss auto-battle).
+
+Progression
+
+Each floor drains more life per step.
+
+Stronger enemies appear deeper.
+
+Potions scale in effect (deep floors = bigger boosts).
+
+Lingering too long = more enemy spawns.
+
+4. Controls
+
+Mouse:
+
+Left-click tile -> auto pathfinding + movement.
+
+Left-click potion -> move and pick up.
+
+Left-click stairs -> descend to next floor.
+
+Keyboard (optional fallback): WASD/Arrow keys.
+
+5. Visual & Audio Style
+
+Graphics: Craftpix top-down dungeon tilesets, monsters (slimes, goblins, golems, lich), potion icons.
+
+HUD:
+
+Top: Life Bar (red).
+
+Bottom Left: Attack Stat (blue sword icon).
+
+Bottom Right: Defense Stat (green shield icon).
+
+Audio:
+
+Footsteps for each tile step.
+
+Simple hit sounds during auto-battle.
+
+Ambient dungeon ambience + heartbeat as Life Bar nears empty.
+
+6. Scope for Game Jam
+
+Player: Prisoner sprite, walk animation.
+
+Enemies: At least 2 types (Slime + Goblin), optional Golem + Lich.
+
+Levels: 10 dungeon floors.
+
+Pickups: Red (Life), Blue (Attack), Green (Defense) potions.
+
+Core Systems:
+
+Step-based Life Bar drain.
+
+Mouse-based pathfinding.
+
+Auto-battle system.
+
+Enemy AI: patrol + chase.
+
+Potion pickups.
+
+Stairs to next floor.
+
+Relic chamber ending scene.
+
+7. Risk–Reward Focus
+
+Every decision matters:
+
+Explore more -> find potions, gain attack/defense, but lose life on steps.
+
+Descend quickly -> conserve life, but face stronger enemies with weak stats.
+
+8. Win/Loss Conditions
+
+Win: Defeat the Lich and claim the relic.
+
+Lose: Life bar drains to zero.
+
+9. “Biscuit”
+
+The biscuit of this game — the ultimate reward — is redemption through the relic.
